@@ -1,0 +1,100 @@
+[gd_scene format=3 uid="uid://do4ydsk0itms0"]
+
+[ext_resource type="Shader" uid="uid://bqjwdm5ugonmh" path="res://value_noise/value_noise.gdshader" id="1_mh8hg"]
+[ext_resource type="Shader" uid="uid://c7w3cqbamdf26" path="res://value_noise/value_noise_particles.gdshader" id="2_dqqm3"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_dpar4"]
+render_priority = 0
+shader = ExtResource("1_mh8hg")
+shader_parameter/colored = true
+shader_parameter/color_min = Color(1, 0, 0, 1)
+shader_parameter/color_mid = Color(0, 0, 0, 1)
+shader_parameter/color_max = Color(1, 1, 1, 1)
+shader_parameter/bumpiness = Vector2(0.212, 0.637)
+shader_parameter/displacement = 0.25000005937500003
+shader_parameter/vertex_displacement = true
+shader_parameter/fractal_seed = 0
+shader_parameter/fractal_tiling = true
+shader_parameter/fractal_animating = true
+shader_parameter/fractal_sliding = true
+shader_parameter/fractal_slide_velocity = Vector2(0.05, 0.1)
+shader_parameter/fractal_curling = true
+shader_parameter/fractal_curl_strength = 0.25000005937500003
+shader_parameter/pattern_frequency = Vector2(6, 4)
+shader_parameter/pattern_octaves = 3
+shader_parameter/pattern_lacunarity = 2.0
+shader_parameter/pattern_persistence = 0.5
+shader_parameter/pattern_base_animation = 0.25
+shader_parameter/pattern_temporal_lacunarity = 2.0
+shader_parameter/pattern_smoothness = 3
+shader_parameter/pattern_adaptive_scale = true
+shader_parameter/curl_frequency = Vector2(4, 2)
+shader_parameter/curl_octaves = 2
+shader_parameter/curl_lacunarity = 2.0
+shader_parameter/curl_persistence = 0.5
+shader_parameter/curl_base_animation = 0.25
+shader_parameter/curl_temporal_lacunarity = 2.0
+shader_parameter/curl_smoothness = 3
+shader_parameter/curl_adaptive_scale = true
+
+[sub_resource type="TorusMesh" id="TorusMesh_s46f0"]
+rings = 128
+ring_segments = 64
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_efvk5"]
+vertex_color_use_as_albedo = true
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_l4204"]
+shader = ExtResource("2_dqqm3")
+shader_parameter/on_torus = true
+shader_parameter/inner_radius = 0.5
+shader_parameter/outer_radius = 1.0
+shader_parameter/displacement = 0.25000005937500003
+shader_parameter/speed_a = 0.025
+shader_parameter/speed_b = 0.05
+shader_parameter/color_a = Color(1, 1, 0, 1)
+shader_parameter/color_b = Color(0, 0, 1, 1)
+shader_parameter/fractal_seed = 0
+shader_parameter/fractal_tiling = true
+shader_parameter/fractal_animating = true
+shader_parameter/fractal_sliding = true
+shader_parameter/fractal_slide_velocity = Vector2(0.05, 0.1)
+shader_parameter/fractal_curling = true
+shader_parameter/fractal_curl_strength = 0.25000005937500003
+shader_parameter/pattern_frequency = Vector2(6, 4)
+shader_parameter/pattern_octaves = 3
+shader_parameter/pattern_lacunarity = 2.0
+shader_parameter/pattern_persistence = 0.5
+shader_parameter/pattern_base_animation = 0.25
+shader_parameter/pattern_temporal_lacunarity = 2.0
+shader_parameter/pattern_smoothness = 3
+shader_parameter/pattern_adaptive_scale = true
+shader_parameter/curl_frequency = Vector2(4, 2)
+shader_parameter/curl_octaves = 2
+shader_parameter/curl_lacunarity = 2.0
+shader_parameter/curl_persistence = 0.5
+shader_parameter/curl_base_animation = 0.25
+shader_parameter/curl_temporal_lacunarity = 2.0
+shader_parameter/curl_smoothness = 3
+shader_parameter/curl_adaptive_scale = true
+
+[sub_resource type="SphereMesh" id="SphereMesh_0taaj"]
+radius = 0.025
+height = 0.05
+radial_segments = 8
+rings = 4
+
+[node name="Node3D" type="Node3D" unique_id=1837617480]
+
+[node name="Torus" type="MeshInstance3D" parent="." unique_id=1412319325]
+material_override = SubResource("ShaderMaterial_dpar4")
+mesh = SubResource("TorusMesh_s46f0")
+
+[node name="GPUParticles3D" type="GPUParticles3D" parent="." unique_id=460429176]
+material_override = SubResource("StandardMaterial3D_efvk5")
+cast_shadow = 0
+amount = 1024
+lifetime = 10.0
+fixed_fps = 60
+process_material = SubResource("ShaderMaterial_l4204")
+draw_pass_1 = SubResource("SphereMesh_0taaj")
